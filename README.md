@@ -105,7 +105,7 @@ FAD2: 4C 00 E0
 | 2764 / 27C64 | EF socket, direct replacement |
 | AT28C64B EEPROM | EF socket; pin 27 is /WE and must be held high by the socket, as for a 2764's /PGM |
 | 27C128 | Platinum |
-| [One ROM](https://github.com/piersfinlayson/one-rom) Fire 28 | plain image, no plugins: `type=2764` for the EF, `type=27128` for the Platinum. Build for the board actually fitted (`fire-28-a` for rev A-A4, `fire-28-c` for rev C) |
+| [One ROM](https://github.com/piersfinlayson/one-rom) Fire 28 | plain image, no plugins: `type=2764` for the EF, `type=27128` for the Platinum. Build for the board actually fitted (`fire-28-a` for rev A-A4, `fire-28-c` for rev C). Use One ROM firmware 0.8.2 or later (see below) |
 
 One ROM example, with the stock ROM in a second slot as a fallback on select jumper A:
 
@@ -116,10 +116,27 @@ onerom program --board fire-28-a \
   --verify
 ```
 
+Platinum, with the stock ROM in slot 1:
+
+```
+onerom program --board fire-28-c \
+  --slot "file=rom/cf_hardreset.bin,type=27128,label=Hard Reset" \
+  --slot "file=342-0349-B.bin,type=27128,label=Stock CF" \
+  --verify
+```
+
+### One ROM firmware
+
+Use One ROM firmware **0.8.2 or later**. With firmware 0.7.3, one IIe Platinum showed only the first letter of the prompt (`S`) and then hung, with no response to keys. The same two boards and image worked in a second Platinum, and the stock ROM worked in both. Firmware 0.8.2 fixed it.
+
+Firmware 0.8.x needs the `onerom` CLI 0.7.0 or later. Older CLIs stop with "firmware version 0.8.2 is too new". `onerom inspect slots` shows the firmware a board has.
+
 ## Tested
 
 | Machine | Image | Carrier | Revision |
 | --- | --- | --- | --- |
+| IIe Platinum | 16K | One ROM Fire 28 rev C, firmware 0.8.2 | this one |
+| IIe Platinum (second machine) | 16K | One ROM Fire 28 rev C, firmware 0.7.3 | this one |
 | Enhanced IIe | EF | One ROM Fire 28 rev A | this one |
 | Enhanced IIe with ZIP CHIP and A2RESET card | EF | One ROM Fire 28 rev A3 | earlier |
 | Enhanced IIe (stock) | EF | One ROM Fire 28 rev A3, AT28C64B | earlier |
